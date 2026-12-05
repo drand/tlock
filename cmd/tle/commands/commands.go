@@ -147,6 +147,10 @@ func parseCmdline(f *Flags) {
 
 // validateFlags performs a sanity check of the provided flag information.
 func validateFlags(f *Flags) error {
+	// Encrypt is the documented default when no other mode is selected.
+	if !f.Metadata && !f.Decrypt {
+		f.Encrypt = true
+	}
 	// only one of the three f.Metadata, f.Decrypt or f.Encrypt must be true
 	count := 0
 	if f.Metadata {

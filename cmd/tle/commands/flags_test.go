@@ -220,6 +220,21 @@ func Test(t *testing.T) {
 			},
 			shouldError: true,
 		},
+		{
+			name: "no mode flag defaults to encrypt and passes with duration",
+			flags: []KV{
+				{
+					key:   "TLE_DURATION",
+					value: "1d",
+				},
+			},
+			shouldError: false,
+		},
+		{
+			name:        "no mode flag defaults to encrypt and fails without duration or round",
+			flags:       []KV{},
+			shouldError: true,
+		},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
